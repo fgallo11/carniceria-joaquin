@@ -2,11 +2,20 @@
 
 Solo usa la biblioteca estándar de Python y solo atiende a esta misma PC.
 """
-import json
 import os
+import sys
+
+if sys.stdout is None:
+    # Sin ventana (pythonw), un error al arrancar no se vería: queda en datos/registro.log,
+    # incluso si falla una de las importaciones de abajo.
+    _carpeta_datos = os.path.dirname(os.environ.get("CARNICERIA_DB") or os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "datos", "carniceria.db"))
+    os.makedirs(_carpeta_datos, exist_ok=True)
+    sys.stdout = sys.stderr = open(os.path.join(_carpeta_datos, "registro.log"), "a", encoding="utf-8", buffering=1)
+
+import json
 import re
 import sqlite3
-import sys
 import threading
 import webbrowser
 from datetime import date
@@ -750,9 +759,6 @@ def puerto_libre(puerto):
 
 def main():
     ruta_db = Path(os.environ.get("CARNICERIA_DB", BASE / "datos" / "carniceria.db"))
-    if sys.stdout is None:  # sin ventana, los errores quedan en un archivo
-        ruta_db.parent.mkdir(parents=True, exist_ok=True)
-        sys.stdout = sys.stderr = open(ruta_db.parent / "registro.log", "a", encoding="utf-8", buffering=1)
     puerto = int(os.environ.get("PUERTO", PUERTO))
     url = f"http://localhost:{puerto}/"
     abrir_navegador = not os.environ.get("SIN_NAVEGADOR")
