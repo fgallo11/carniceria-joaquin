@@ -1,7 +1,8 @@
 """Arma un .zip listo para la PC del negocio, con su propio Python portátil.
 
 Se puede correr desde Linux. Descarga el Python oficial para Windows la primera vez.
-Con --windows7 arma el paquete para Windows 7 SP1, con Python 3.8: el último que funciona ahí.
+Con --windows7 arma el paquete para Windows 7 SP1 con Python 3.7: desde 3.8, Python necesita
+la actualización KB2533623 de Windows, que muchas PC con Windows 7 no tienen.
 """
 import sys
 import urllib.request
@@ -10,7 +11,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 VERSION_PYTHON = "3.13.13"
-VERSION_PYTHON_WINDOWS7 = "3.8.10"
+VERSION_PYTHON_WINDOWS7 = "3.7.9"
 CARPETA = "Club Carniceria Joaquin"
 
 LEEME = """Club de clientes de Carniceria Joaquin

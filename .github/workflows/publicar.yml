@@ -29,7 +29,7 @@ jobs:
         run: python tests/humo_windows.py "dist/Club Carniceria Joaquin.zip"
       - name: Armar el paquete para Windows 7
         run: python armar_paquete_windows.py --windows7
-      - name: Abrir el paquete para Windows 7 (con su Python 3.8)
+      - name: Abrir el paquete para Windows 7 (con su Python 3.7)
         run: python tests/humo_windows.py "dist/Club Carniceria Joaquin (Windows 7).zip"
       - uses: actions/upload-artifact@v4
         with:
