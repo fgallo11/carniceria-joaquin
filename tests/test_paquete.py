@@ -1,3 +1,4 @@
+import ast
 import sys
 import tempfile
 import unittest
@@ -33,6 +34,14 @@ class Paquete(unittest.TestCase):
                 z.writestr("otra-cosa.txt", "x")
             with self.assertRaises(SystemExit):
                 armador.armar(falso, Path(carpeta) / "salida.zip")
+
+
+class Windows7(unittest.TestCase):
+    def test_el_programa_se_puede_leer_con_python_37(self):
+        # El paquete para Windows 7 trae Python 3.7: lo que viaja en el .zip no puede usar sintaxis posterior.
+        for nombre in ("app.py", "reglas.py"):
+            codigo = (Path(armador.BASE) / nombre).read_text(encoding="utf-8")
+            ast.parse(codigo, nombre, feature_version=(3, 7))
 
 
 class SegundaApertura(unittest.TestCase):
