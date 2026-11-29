@@ -19,7 +19,9 @@ LEEME = """Club de clientes de Carniceria Joaquin
 INSTALAR (una sola vez)
 1. Extraer este .zip en una carpeta propia, por ejemplo C:\\Club Carniceria Joaquin.
    No usar "Archivos de programa": ahi Windows no deja guardar los datos.
-2. Clic derecho en "Abrir Club de Clientes" > Enviar a > Escritorio (crear acceso directo).
+2. Doble clic en "Crear acceso directo". Aparece "Club de Clientes" en el escritorio,
+   con el logo de la carniceria.
+   Si no funciona: clic derecho en "Abrir Club de Clientes" > Enviar a > Escritorio.
 
 USAR
 Doble clic en el acceso directo del escritorio. Se abre en el navegador.
@@ -57,6 +59,8 @@ def armar(python_zip, salida):
             paquete.write(archivo, f"{CARPETA}/static/{archivo.name}")
         lanzador = (BASE / "iniciar.bat").read_text(encoding="ascii").replace("\n", "\r\n")
         paquete.writestr(f"{CARPETA}/Abrir Club de Clientes.bat", lanzador)
+        acceso = (BASE / "crear_acceso_directo.bat").read_text(encoding="ascii").replace("\n", "\r\n")
+        paquete.writestr(f"{CARPETA}/Crear acceso directo.bat", acceso)
         paquete.writestr(f"{CARPETA}/LEEME.txt", LEEME.replace("\n", "\r\n"))
         with zipfile.ZipFile(python_zip) as python:
             nombres = python.namelist()

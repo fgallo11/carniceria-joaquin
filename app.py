@@ -34,6 +34,7 @@ ESTATICOS = {
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/logo.jpg": ("logo.jpg", "image/jpeg"),
+    "/logo.ico": ("logo.ico", "image/x-icon"),
     "/vaca.png": ("vaca.png", "image/png"),
     "/cuenta-dni.png": ("cuenta-dni.png", "image/png"),
 }
