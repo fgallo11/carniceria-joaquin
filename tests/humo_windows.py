@@ -55,7 +55,7 @@ def probar(carpeta):
     inicio = esperar_programa()
     assert [g["nombre"] for g in inicio["generales"]], "Faltan las promociones para todos"
     assert b"Club" in pedir("/"), "No se sirve la página"
-    for archivo in ("/app.js", "/styles.css", "/logo.jpg", "/vaca.png", "/cuenta-dni.png"):
+    for archivo in ("/app.js", "/styles.css", "/logo.jpg", "/logo.ico", "/vaca.png", "/cuenta-dni.png"):
         assert pedir(archivo), f"Falta {archivo}"
 
     cliente = pedir_json("/api/clientes", {
@@ -80,6 +80,22 @@ def probar(carpeta):
     assert "Traceback" not in registro, registro
 
 
+def probar_acceso_directo(carpeta):
+    escritorio = Path(subprocess.run(
+        ["powershell", "-NoProfile", "-Command", "[Environment]::GetFolderPath('Desktop')"],
+        capture_output=True, text=True, check=True).stdout.strip())
+    acceso = escritorio / "Club de Clientes.lnk"
+    subprocess.run([str(carpeta / "Crear acceso directo.bat")], cwd=carpeta, stdin=subprocess.DEVNULL,
+                   check=True, timeout=60)
+    assert acceso.exists(), "No se creó el acceso directo"
+    leido = subprocess.run(
+        ["powershell", "-NoProfile", "-Command",
+         f"$a = (New-Object -ComObject WScript.Shell).CreateShortcut('{acceso}'); $a.TargetPath; $a.IconLocation"],
+        capture_output=True, text=True, check=True).stdout
+    assert "pythonw.exe" in leido and "logo.ico" in leido, leido
+    acceso.unlink()
+
+
 def main():
     temporal = Path(tempfile.mkdtemp())
     with zipfile.ZipFile(sys.argv[1]) as paquete:
@@ -87,6 +103,7 @@ def main():
     carpeta = next(temporal.iterdir())
     try:
         probar(carpeta)
+        probar_acceso_directo(carpeta)
         print("El paquete abre y funciona en Windows.")
     finally:
         subprocess.run(["taskkill", "/F", "/IM", "pythonw.exe"], capture_output=True)

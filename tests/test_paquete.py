@@ -21,10 +21,13 @@ class Paquete(unittest.TestCase):
             with zipfile.ZipFile(salida) as z:
                 nombres = z.namelist()
                 lanzador = z.read(f"{armador.CARPETA}/Abrir Club de Clientes.bat")
+                acceso = z.read(f"{armador.CARPETA}/Crear acceso directo.bat")
         for esperado in ("app.py", "reglas.py", "static/app.js", "static/index.html", "static/styles.css",
-                         "python/pythonw.exe", "LEEME.txt"):
+                         "static/logo.ico", "python/pythonw.exe", "LEEME.txt"):
             self.assertIn(f"{armador.CARPETA}/{esperado}", nombres)
         self.assertIn(b"\r\n", lanzador)
+        self.assertIn(b"\r\n", acceso)
+        self.assertIn(b"static\\logo.ico", acceso)
         self.assertFalse([n for n in nombres if "/datos/" in n])
 
     def test_rechaza_un_zip_que_no_es_python(self):
